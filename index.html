@@ -120,7 +120,7 @@
     font-family: 'Archivo', 'Arial Black', sans-serif;
     font-stretch: 125%;
     font-weight: 900;
-    font-size: clamp(54px, min(15.4vw, 28vh), 190px);
+    font-size: clamp(46px, min(15.4vw, 28vh), 190px);
     line-height: 0.82;
     letter-spacing: -0.045em;
     text-transform: uppercase;
@@ -236,6 +236,25 @@
     .slab .name { font-size: clamp(28px, min(8vh, 11vw), 56px); }
     .slab svg { width: 28px; height: 28px; }
     .slab .addr { margin-top: 4px; font-size: 13px; }
+  }
+
+  /* Phones held sideways, and other very short windows */
+  @media (max-height: 640px) and (orientation: landscape) {
+    .status { padding-top: 5px; padding-bottom: 5px; }
+    .hero { min-height: 0; padding-top: 12px; padding-bottom: 14px; }
+    .hero .bottom, footer { display: none; }
+    h1 { padding-top: 10px; font-size: clamp(44px, min(15.4vw, 28vh), 190px); }
+    .links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .slab { min-height: 0; gap: 6px; padding-top: 10px; padding-bottom: 12px; }
+    .slab svg { width: 24px; height: 24px; }
+    .slab .name { font-size: clamp(26px, min(6vw, 10vh), 56px); }
+    .slab .addr { margin-top: 4px; font-size: 13px; }
+    .hazard { height: 8px; }
+    .ticker { padding: 3px 0; }
+    .ticker-track { font-size: 16px; }
+  }
+  @media (max-height: 340px) and (orientation: landscape) {
+    .ticker { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
