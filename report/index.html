@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a1L2sgN/2N9kb9vJeC2gRp2wTyEWwzWkES8XM0VTndE='; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<title>Report</title>
+<link rel="icon" href="data:,">
+<style>body{font:17px/1.6 Georgia,'Times New Roman',serif;color:#1a1a1a;background:#fff;max-width:42rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;overflow-wrap:break-word}h1{font-size:1.7rem;line-height:1.2;margin:0 0 .5rem}h2{font-size:1.2rem;margin:1.6rem 0 .4rem}p{margin:0 0 .8rem}.s{color:#555;font-size:.9rem}a{color:inherit}table{border-collapse:collapse;width:100%;font-size:.85rem;margin:.5rem 0 1rem}.w{overflow-x:auto}th,td{text-align:left;padding:.35rem .4rem;border-bottom:1px solid #ddd;overflow-wrap:normal}th{border-bottom:2px solid #333}.n{text-align:right}li{margin-bottom:.4rem}ul{padding-left:1.2rem}.v{border:2px solid #333;padding:.8rem 1rem;margin:1rem 0}.v p:last-child{margin:0}.c{margin-top:4rem;padding-top:1.5rem;border-top:1px solid #333}.br{text-align:center}button{font:inherit;padding:.4rem .9rem;border:1px solid #333;background:#fff;color:inherit;cursor:pointer}table{display:block;overflow-x:auto}</style>
+</head>
+<body>
+<p id="m" role="status">Opening…</p>
+<p id="p" hidden><button id="b" type="button">Download PDF</button></p>
+<main id="d"></main>
+<noscript><p>This page needs JavaScript to open the document.</p></noscript>
+<script>(async()=>{const m=document.getElementById('m'),END=Date.parse('2026-12-27T20:36:00Z');
+if(Date.now()>=END){m.textContent='This page has expired.';return}
+const s=location.hash.slice(1);
+if(!/^[\w-]{43}$/.test(s)){m.textContent='This page needs its full link. Please check that the whole address was copied.';return}
+try{const raw=Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+const get=async n=>{const r=await fetch(n);if(!r.ok)throw new Error(n);const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode(n)},key,b.slice(12))};
+const d=document.getElementById('d');d.innerHTML=new TextDecoder().decode(await get('a.bin'));m.remove();
+const p=document.getElementById('p');p.hidden=false;
+d.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();document.getElementById(a.getAttribute('href').slice(1)).scrollIntoView()});
+document.getElementById('b').onclick=async()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await get('b.bin')],{type:'application/pdf'}));a.download='Fanfiction full authorship report.pdf';a.click()};
+}catch(e){m.textContent='The document could not be opened. Please check the link and try again.'}})()</script>
+</body>
+</html>
